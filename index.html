@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 03 – The Anniversary Festival: Performance | Can / Can't</title>
+    <meta name="description" content="Interactive English Lesson - Week 5 Session 3: The Anniversary Festival Performance using can and can't with sports and abilities for 25 students.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6366F1; --primary-light: #A5B4FC; --primary-dark: #4338CA;
+            --accent: #F59E0B; --accent-light: #FCD34D;
+            --success: #10B981; --success-light: #34D399;
+            --danger: #EF4444; --danger-light: #F87171;
+            --cyan: #06B6D4; --cyan-light: #67E8F9;
+            --pink: #EC4899; --pink-light: #F9A8D4;
+            --bg-dark: #0B1120; --bg-card: #151D30; --bg-card-hover: #1E293B;
+            --text-primary: #F1F5F9; --text-secondary: #94A3B8; --text-muted: #64748B;
+            --border: #1E293B;
+            --glass: rgba(21, 29, 48, 0.8);
+            --gradient-1: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+            --gradient-2: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+            --gradient-3: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+            --gradient-4: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);
+            --gradient-5: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+            --gradient-hero: linear-gradient(160deg, #0B1120 0%, #111827 40%, #1E1B4B 100%);
+            --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.15);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: var(--gradient-hero);
+            position: relative; overflow: hidden; text-align: center; padding: 2rem;
+        }
+
+        .hero::before {
+            content: ''; position: absolute; inset: -50%;
+            background: radial-gradient(circle at 25% 45%, rgba(99,102,241,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 75% 75%, rgba(245,158,11,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 20%, rgba(236,72,153,0.06) 0%, transparent 50%);
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%,100% { transform: translate(0,0) rotate(0); }
+            33% { transform: translate(20px,-20px) rotate(0.5deg); }
+            66% { transform: translate(-15px,15px) rotate(-0.5deg); }
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 920px; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.25);
+            padding: 8px 22px; border-radius: 50px;
+            font-size: 0.82rem; font-weight: 600; color: var(--primary-light);
+            margin-bottom: 1.5rem; backdrop-filter: blur(10px);
+            animation: fadeInDown 0.5s ease-out;
+        }
+
+        .hero-school {
+            font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 400;
+            color: var(--text-secondary); letter-spacing: 3px; text-transform: uppercase;
+            margin-bottom: 0.75rem; animation: fadeInDown 0.5s ease-out 0.1s both;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800; line-height: 1.15; margin-bottom: 1rem;
+            animation: fadeInDown 0.5s ease-out 0.2s both;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #A5B4FC, #F59E0B, #34D399);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem; color: var(--text-secondary); max-width: 640px; margin: 0 auto 1.5rem;
+            animation: fadeInDown 0.5s ease-out 0.3s both;
+        }
+
+        .hero-meta {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 2rem;
+            animation: fadeInDown 0.5s ease-out 0.4s both;
+        }
+
+        .hero-meta-item { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text-secondary); }
+        .hero-meta-item strong { color: var(--text-primary); font-weight: 600; }
+
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--gradient-1); color: white;
+            padding: 14px 36px; border-radius: 50px;
+            font-size: 1rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+            transition: var(--transition); animation: fadeInUp 0.5s ease-out 0.5s both;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.35);
+        }
+
+        .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(99,102,241,0.5); }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes slideInLeft { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+        @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+        @keyframes bounce { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+        @keyframes glow { 0%,100% { box-shadow: 0 0 5px rgba(99,102,241,0.3); } 50% { box-shadow: 0 0 20px rgba(99,102,241,0.6); } }
+
+        /* ===== NAV ===== */
+        .nav-bar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(11,17,32,0.9); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(30,41,59,0.5);
+            padding: 0 2rem; transition: var(--transition); transform: translateY(-100%);
+        }
+
+        .nav-bar.visible { transform: translateY(0); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+        .nav-logo { font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; color:var(--primary-light); }
+        .nav-links { display:flex; gap:0.25rem; list-style:none; flex-wrap:wrap; }
+        .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.8rem; font-weight:500; padding:5px 10px; border-radius:8px; transition:var(--transition); }
+        .nav-links a:hover { color:var(--text-primary); background:rgba(99,102,241,0.12); }
+
+        /* ===== LAYOUT ===== */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 5rem 0; }
+        .section-alt { background: rgba(21,29,48,0.4); }
+
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-number {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--gradient-1); color: white;
+            font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem; margin-bottom: 1rem;
+        }
+
+        .section-title { font-family:'Outfit',sans-serif; font-size: clamp(1.6rem,3vw,2.3rem); font-weight:700; margin-bottom:0.5rem; }
+        .section-subtitle { color:var(--text-secondary); font-size:0.95rem; max-width:600px; margin:0 auto; }
+
+        /* ===== CARDS ===== */
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.25rem; }
+
+        .info-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.4rem; transition: var(--transition); position: relative; overflow: hidden;
+        }
+
+        .info-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gradient-1); opacity:0; transition:var(--transition); }
+        .info-card:hover { transform:translateY(-4px); border-color:var(--primary); box-shadow:var(--shadow-glow); }
+        .info-card:hover::before { opacity:1; }
+        .info-card .card-icon { font-size:1.8rem; margin-bottom:0.6rem; }
+        .info-card .card-label { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--primary-light); margin-bottom:0.2rem; }
+        .info-card .card-value { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:600; }
+
+        /* ===== TIMELINE ===== */
+        .timeline { position: relative; padding-left: 3rem; max-width: 720px; margin: 0 auto; }
+        .timeline::before { content:''; position:absolute; left:15px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,var(--primary),var(--accent),var(--success)); }
+
+        .timeline-item { position: relative; margin-bottom: 1.5rem; }
+        .timeline-item::before {
+            content:''; position:absolute; left:-2.35rem; top:8px;
+            width:12px; height:12px; border-radius:50%; border:3px solid var(--primary); background:var(--bg-dark); z-index:2;
+        }
+        .timeline-item.develop::before { border-color:var(--accent); }
+        .timeline-item.close::before { border-color:var(--success); }
+
+        .timeline-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.3rem; transition:var(--transition); }
+        .timeline-card:hover { border-color:var(--primary); box-shadow:0 4px 12px rgba(0,0,0,0.3); }
+
+        .timeline-phase { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; padding:3px 10px; border-radius:50px; display:inline-block; margin-bottom:0.4rem; }
+        .phase-start { background:rgba(99,102,241,0.15); color:var(--primary-light); }
+        .phase-develop { background:rgba(245,158,11,0.15); color:var(--accent-light); }
+        .phase-close { background:rgba(16,185,129,0.15); color:var(--success-light); }
+
+        .timeline-title { font-family:'Outfit',sans-serif; font-size:1rem; font-weight:600; margin-bottom:0.25rem; }
+        .timeline-desc { font-size:0.85rem; color:var(--text-secondary); }
+        .timeline-time { font-size:0.75rem; color:var(--text-muted); margin-top:0.35rem; }
+
+        /* ===== EXERCISE BLOCKS ===== */
+        .ex-block {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 2.5rem; margin-bottom: 2rem; position: relative; overflow: hidden;
+        }
+
+        .ex-block::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+        .ex-block.c1::before { background:var(--gradient-1); }
+        .ex-block.c2::before { background:var(--gradient-3); }
+        .ex-block.c3::before { background:var(--gradient-4); }
+        .ex-block.c4::before { background:var(--gradient-2); }
+        .ex-block.c5::before { background:var(--gradient-5); }
+        .ex-block.c6::before { background:linear-gradient(135deg,#8B5CF6,#EC4899); }
+        .ex-block.c7::before { background:linear-gradient(135deg,#06B6D4,#3B82F6); }
+        .ex-block.c8::before { background:linear-gradient(135deg,#F59E0B,#EF4444); }
+
+        .ex-label { font-family:'Outfit',sans-serif; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--primary-light); margin-bottom:0.5rem; }
+        .ex-title { font-family:'Outfit',sans-serif; font-size:1.4rem; font-weight:700; margin-bottom:0.5rem; }
+        .ex-desc { color:var(--text-secondary); font-size:0.92rem; margin-bottom:1.5rem; line-height:1.7; }
+
+        /* ===== VIDEO SECTION ===== */
+        .video-wrapper {
+            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+            border-radius: 14px; margin-bottom: 1.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        .video-wrapper iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 14px;
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-q {
+            background: rgba(11,17,32,0.5); border:1px solid var(--border); border-radius:12px;
+            padding:1.3rem; margin-bottom:0.85rem; transition:var(--transition);
+        }
+        .quiz-q.ok { border-color:var(--success); background:rgba(16,185,129,0.08); }
+        .quiz-q.wrong { border-color:var(--danger); background:rgba(239,68,68,0.08); }
+
+        .quiz-q-text { font-family:'Outfit',sans-serif; font-size:1.05rem; font-weight:600; margin-bottom:0.8rem; display:flex; align-items:center; gap:10px; }
+        .q-num { background:var(--gradient-1); color:white; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.8rem; flex-shrink:0; }
+
+        .quiz-opts { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; }
+
+        .quiz-opt {
+            background:var(--bg-card); border:2px solid var(--border); border-radius:10px;
+            padding:0.65rem 1rem; font-size:0.9rem; font-weight:500; color:var(--text-primary);
+            cursor:pointer; transition:var(--transition); text-align:center; font-family:'Inter',sans-serif;
+        }
+
+        .quiz-opt:hover { border-color:var(--primary-light); background:rgba(99,102,241,0.08); transform:translateY(-2px); }
+        .quiz-opt.sel { border-color:var(--primary); background:rgba(99,102,241,0.15); }
+        .quiz-opt.right { border-color:var(--success); background:rgba(16,185,129,0.15); color:var(--success-light); }
+        .quiz-opt.fail { border-color:var(--danger); background:rgba(239,68,68,0.1); color:var(--danger-light); opacity:0.7; }
+        .quiz-opt.right::after { content:' ✓'; }
+        .quiz-opt.fail::after { content:' ✗'; }
+
+        /* ===== FILL BLANK ===== */
+        .fill-row {
+            background:rgba(11,17,32,0.5); border:1px solid var(--border); border-radius:12px;
+            padding:1rem 1.3rem; margin-bottom:0.65rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+            font-size:0.95rem; transition:var(--transition);
+        }
+        .fill-row.fill-ok { border-color:var(--success); background:rgba(16,185,129,0.06); }
+        .fill-row.fill-wrong { border-color:var(--danger); background:rgba(239,68,68,0.06); }
+
+        .fill-sel {
+            background:var(--bg-card); border:2px solid var(--primary); border-radius:8px;
+            color:var(--text-primary); padding:5px 10px; font-size:0.9rem; font-family:'Inter',sans-serif;
+            font-weight:600; cursor:pointer; outline:none; transition:var(--transition); min-width:95px;
+        }
+        .fill-sel.f-ok { border-color:var(--success); background:rgba(16,185,129,0.15); }
+        .fill-sel.f-wrong { border-color:var(--danger); background:rgba(239,68,68,0.15); }
+
+        /* ===== SORT ===== */
+        .sort-pool { display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-bottom:1.5rem; min-height:45px; }
+        .sort-cols { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+
+        .sort-col {
+            background:rgba(11,17,32,0.5); border:2px dashed var(--border); border-radius:14px;
+            padding:1.3rem; min-height:180px; transition:var(--transition);
+        }
+        .sort-col.can-c { border-color:rgba(16,185,129,0.25); }
+        .sort-col.cant-c { border-color:rgba(239,68,68,0.25); }
+
+        .sort-col-title {
+            font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:700; text-align:center;
+            padding:0.4rem; border-radius:8px; margin-bottom:0.8rem;
+        }
+        .sort-col.can-c .sort-col-title { background:rgba(16,185,129,0.15); color:var(--success-light); }
+        .sort-col.cant-c .sort-col-title { background:rgba(239,68,68,0.15); color:var(--danger-light); }
+
+        .sort-chip {
+            background:var(--bg-card); border:1px solid var(--border); border-radius:8px;
+            padding:0.55rem 0.9rem; margin-bottom:0.4rem; cursor:pointer; transition:var(--transition);
+            font-size:0.85rem; text-align:center;
+        }
+        .sort-chip:hover { transform:scale(1.03); border-color:var(--primary); }
+        .sort-chip.s-ok { border-color:var(--success); background:rgba(16,185,129,0.12); }
+        .sort-chip.s-wrong { border-color:var(--danger); background:rgba(239,68,68,0.12); }
+        .sort-chip.s-active { border-color:var(--accent); background:rgba(245,158,11,0.12); box-shadow:0 0 10px rgba(245,158,11,0.2); }
+
+        /* ===== MATCHING ===== */
+        .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+        .match-col-title { font-family:'Outfit',sans-serif; font-size:0.95rem; font-weight:600; margin-bottom:0.8rem; text-align:center; color:var(--primary-light); }
+
+        .match-item {
+            background:var(--bg-card); border:2px solid var(--border); border-radius:10px;
+            padding:0.65rem 1rem; margin-bottom:0.45rem; font-size:0.9rem; cursor:pointer;
+            transition:var(--transition); text-align:center; user-select:none;
+        }
+        .match-item:hover { border-color:var(--primary-light); transform:scale(1.02); }
+        .match-item.m-sel { border-color:var(--accent); background:rgba(245,158,11,0.12); box-shadow:0 0 12px rgba(245,158,11,0.15); }
+        .match-item.m-done { border-color:var(--success); background:rgba(16,185,129,0.12); opacity:0.7; pointer-events:none; }
+
+        /* ===== PRONUNCIATION ===== */
+        .pron-card {
+            background:rgba(11,17,32,0.5); border:1px solid var(--border); border-radius:14px;
+            padding:1.3rem; margin-bottom:0.8rem; display:flex; align-items:center; gap:1rem;
+            transition:var(--transition); cursor:pointer;
+        }
+        .pron-card:hover { border-color:var(--cyan); background:rgba(6,182,212,0.06); }
+        .pron-card.playing { border-color:var(--cyan); background:rgba(6,182,212,0.1); animation:glow 1.5s infinite; }
+
+        .pron-play-btn {
+            width:48px; height:48px; border-radius:50%;
+            background:var(--gradient-3); display:flex; align-items:center; justify-content:center;
+            font-size:1.2rem; flex-shrink:0; transition:var(--transition);
+        }
+        .pron-card:hover .pron-play-btn { transform:scale(1.1); }
+
+        .pron-word { font-family:'Outfit',sans-serif; font-size:1.15rem; font-weight:700; }
+        .pron-phonetic { font-size:0.85rem; color:var(--cyan-light); font-style:italic; }
+        .pron-example { font-size:0.82rem; color:var(--text-secondary); margin-top:0.15rem; }
+
+        .record-btn {
+            background: var(--gradient-2); color:white; border:none; border-radius:50px;
+            padding:10px 24px; font-size:0.9rem; font-weight:600; cursor:pointer;
+            font-family:'Inter',sans-serif; transition:var(--transition); margin-top:0.5rem;
+        }
+        .record-btn:hover { transform:scale(1.05); }
+        .record-btn.recording { animation:pulse 1s infinite; background:linear-gradient(135deg,#EF4444,#F97316); }
+
+        /* ===== WRITING ===== */
+        .write-input {
+            width:100%; background:var(--bg-card); border:2px solid var(--border); border-radius:10px;
+            color:var(--text-primary); padding:10px 14px; font-size:0.92rem; font-family:'Inter',sans-serif;
+            outline:none; transition:var(--transition);
+        }
+        .write-input:focus { border-color:var(--primary); }
+        .write-label { font-weight:600; margin-bottom:0.3rem; display:block; }
+
+        .write-row {
+            background:rgba(11,17,32,0.5); border:1px solid var(--border); border-radius:12px;
+            padding:1rem 1.3rem; margin-bottom:0.6rem;
+        }
+
+        /* ===== STUDENT SELECTOR ===== */
+        .student-selector {
+            background: var(--bg-card); border:1px solid var(--border); border-radius:14px;
+            padding:1.5rem; margin-bottom:1.5rem; text-align:center;
+        }
+
+        .student-grid { display:flex; flex-wrap:wrap; gap:0.4rem; justify-content:center; margin-top:1rem; }
+
+        .student-btn {
+            width:42px; height:42px; border-radius:50%; border:2px solid var(--border);
+            background:var(--bg-card); color:var(--text-primary); font-size:0.8rem; font-weight:700;
+            cursor:pointer; transition:var(--transition); font-family:'Outfit',sans-serif;
+        }
+        .student-btn:hover { border-color:var(--primary); background:rgba(99,102,241,0.1); transform:scale(1.1); }
+        .student-btn.active { border-color:var(--accent); background:rgba(245,158,11,0.2); color:var(--accent-light); animation:bounce 0.5s; }
+        .student-btn.done { border-color:var(--success); background:rgba(16,185,129,0.15); color:var(--success-light); }
+
+        .selected-student {
+            font-family:'Outfit',sans-serif; font-size:1.3rem; font-weight:700; color:var(--accent-light);
+            margin-top:0.8rem; min-height:2rem;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display:inline-flex; align-items:center; justify-content:center; gap:8px;
+            padding:11px 26px; border-radius:50px; font-size:0.9rem; font-weight:600;
+            font-family:'Inter',sans-serif; cursor:pointer; border:none; transition:var(--transition); text-decoration:none;
+        }
+        .btn-primary { background:var(--gradient-1); color:white; box-shadow:0 4px 12px rgba(99,102,241,0.25); }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(99,102,241,0.35); }
+        .btn-success { background:var(--gradient-4); color:#064E3B; box-shadow:0 4px 12px rgba(16,185,129,0.25); }
+        .btn-success:hover { transform:translateY(-2px); }
+        .btn-outline { background:transparent; border:2px solid var(--border); color:var(--text-primary); }
+        .btn-outline:hover { border-color:var(--primary); background:rgba(99,102,241,0.08); }
+        .btn-group { display:flex; gap:0.8rem; flex-wrap:wrap; justify-content:center; margin-top:1.5rem; }
+
+        /* ===== SCORE ===== */
+        .score-box { display:none; text-align:center; padding:1.3rem; background:rgba(11,17,32,0.6); border-radius:14px; margin-top:1.3rem; border:1px solid var(--border); }
+        .score-box.show { display:block; animation:fadeInUp 0.4s ease-out; }
+        .score-num { font-family:'Outfit',sans-serif; font-size:2.8rem; font-weight:800; margin-bottom:0.2rem; }
+        .score-num.great { color:var(--success-light); }
+        .score-num.good { color:var(--accent-light); }
+        .score-num.try { color:var(--danger-light); }
+        .score-lbl { font-size:0.9rem; color:var(--text-secondary); }
+        .score-msg { font-size:1rem; font-weight:600; margin-top:0.4rem; }
+
+        /* ===== RUBRIC ===== */
+        .rubric { width:100%; border-collapse:separate; border-spacing:0; border-radius:14px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.3); }
+        .rubric thead th { background:var(--gradient-1); color:white; padding:0.9rem; font-family:'Outfit',sans-serif; font-weight:600; font-size:0.85rem; text-align:center; }
+        .rubric tbody td { background:var(--bg-card); padding:0.75rem 1rem; border-bottom:1px solid var(--border); font-size:0.82rem; text-align:center; color:var(--text-secondary); transition:var(--transition); }
+        .rubric tbody td:first-child { font-weight:600; color:var(--text-primary); text-align:left; }
+        .rubric tbody tr:hover td { background:var(--bg-card-hover); }
+        .g-ad { color:var(--success-light); font-weight:600; }
+        .g-a { color:var(--primary-light); font-weight:600; }
+        .g-b { color:var(--accent-light); font-weight:600; }
+        .g-c { color:var(--danger-light); font-weight:600; }
+
+        /* ===== WORDWALL ===== */
+        .ww-card {
+            background:var(--bg-card); border:1px solid var(--border); border-radius:20px;
+            padding:2rem; transition:var(--transition); text-align:center;
+        }
+        .ww-card:hover { border-color:var(--primary); box-shadow:var(--shadow-glow); }
+
+        .ww-link {
+            display:inline-flex; align-items:center; gap:10px;
+            background:var(--gradient-3); color:#0c4a6e;
+            padding:12px 28px; border-radius:50px; font-size:0.95rem; font-weight:700;
+            text-decoration:none; transition:var(--transition);
+            box-shadow:0 4px 15px rgba(79,172,254,0.25);
+        }
+        .ww-link:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(79,172,254,0.35); }
+
+        /* ===== IMAGES ===== */
+        .ex-img { width: 100%; max-width: 250px; border-radius: 12px; margin: 0 auto; display: block; box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: var(--transition); }
+        .ex-img:hover { transform: scale(1.05); }
+        .img-row { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1.5rem 0; }
+
+        /* ===== PROGRESS ===== */
+        .progress-bar { position:fixed; bottom:0; left:0; right:0; z-index:99; background:rgba(11,17,32,0.95); backdrop-filter:blur(10px); border-top:1px solid var(--border); padding:0.6rem 2rem; }
+        .progress-inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:1rem; }
+        .progress-lbl { font-size:0.75rem; font-weight:600; color:var(--text-secondary); white-space:nowrap; }
+        .progress-track { flex:1; height:7px; background:var(--bg-card); border-radius:4px; overflow:hidden; }
+        .progress-fill { height:100%; background:var(--gradient-4); border-radius:4px; transition:width 0.5s ease; width:0%; }
+        .progress-pct { font-family:'Outfit',sans-serif; font-size:0.85rem; font-weight:700; color:var(--success-light); min-width:50px; text-align:right; }
+
+        /* ===== FOOTER ===== */
+        footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.8rem; }
+        footer .f-school { font-family:'Outfit',sans-serif; font-size:1rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:768px) {
+            .quiz-opts,.sort-cols,.match-grid { grid-template-columns:1fr; }
+            .ex-block { padding:1.5rem; }
+            .section { padding:3rem 0; }
+            .hero-meta { flex-direction:column; align-items:center; }
+            .nav-links { display:none; }
+            .info-grid { grid-template-columns:1fr; }
+            .student-btn { width:36px; height:36px; font-size:0.7rem; }
+        }
+
+        @media print {
+            .nav-bar,.progress-bar,.hero-cta,.btn { display:none !important; }
+            body { background:white; color:black; }
+            .hero { min-height:auto; background:none; padding:2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav-bar" id="navbar">
+        <div class="nav-inner">
+            <div class="nav-logo">📚 Session 03 — Can / Can't</div>
+            <ul class="nav-links">
+                <li><a href="#info">Info</a></li>
+                <li><a href="#video">Video</a></li>
+                <li><a href="#pronunciation">Pronunciation</a></li>
+                <li><a href="#exercises">Exercises</a></li>
+                <li><a href="#rubric-section">Rubric</a></li>
+                <li><a href="#wordwall">Wordwall</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🎓 Learning Unit N° 03 · Week 5 · Session 03</div>
+            <p class="hero-school">I.E. "El Peruano del Milenio Almirante Miguel Grau"</p>
+            <h1>The Anniversary Festival:<br><span class="gradient-text">Performance 🎤</span></h1>
+            <p class="hero-subtitle">"We Act with Prevention Facing Nature's Challenges in Cayma" — Present our final product demonstrating fluency and skills using <strong>CAN / CAN'T</strong>.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item"><span>📅</span> <strong>June 26, 2026</strong></div>
+                <div class="hero-meta-item"><span>🏫</span> <strong>2nd Grade "A"</strong></div>
+                <div class="hero-meta-item"><span>👩‍🏫</span> <strong>Prof. María de los Ángeles Vilca Z.</strong></div>
+                <div class="hero-meta-item"><span>⏱️</span> <strong>90 minutes</strong></div>
+                <div class="hero-meta-item"><span>👨‍🎓</span> <strong>25 Students</strong></div>
+            </div>
+            <a href="#video" class="hero-cta">🚀 Let's Start Learning!</a>
+        </div>
+    </section>
+
+    <!-- INFO -->
+    <section class="section" id="info">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">I</div>
+                <h2 class="section-title">General Information</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card"><div class="card-icon">🏫</div><div class="card-label">School</div><div class="card-value">I.E. "El Peruano del Milenio Almirante Miguel Grau"</div></div>
+                <div class="info-card"><div class="card-icon">👩‍🏫</div><div class="card-label">Teacher</div><div class="card-value">Prof. María de los Ángeles Vilca Zeballos</div></div>
+                <div class="info-card"><div class="card-icon">📅</div><div class="card-label">Date</div><div class="card-value">June 26, 2026</div></div>
+                <div class="info-card"><div class="card-icon">📖</div><div class="card-label">Grade & Section</div><div class="card-value">2nd Grade "A" — 25 Students</div></div>
+                <div class="info-card"><div class="card-icon">🌐</div><div class="card-label">Subject</div><div class="card-value">English</div></div>
+                <div class="info-card"><div class="card-icon">⏱️</div><div class="card-label">Duration</div><div class="card-value">90 minutes</div></div>
+            </div>
+
+            <!-- PURPOSE -->
+            <div class="ex-block c1" style="margin-top:2rem; max-width:850px; margin-left:auto; margin-right:auto;">
+                <div class="ex-label">Session Purpose</div>
+                <div class="ex-title">We present our final product demonstrating fluency and skills using can/can't.</div>
+                <p class="ex-desc">Students reach the culminating moment of the unit, presenting their final tribute for the anniversary of Cayma using the grammar structures learned (can/can't) to describe their talents and the spirit of the community.</p>
+                <div style="padding:1rem; background:rgba(99,102,241,0.08); border-radius:12px; border-left:4px solid var(--primary);">
+                    <p style="font-size:0.85rem; color:var(--text-secondary);">
+                        <strong style="color:var(--primary-light);">🎯 Competence:</strong> Communicates orally in English &nbsp;|&nbsp;
+                        <strong style="color:var(--primary-light);">📋 Capacity:</strong> Adapts and organizes the text<br>
+                        <strong style="color:var(--primary-light);">✅ Performance:</strong> Presents talent with fluency &nbsp;|&nbsp;
+                        <strong style="color:var(--primary-light);">📝 Evidence:</strong> Final performance<br>
+                        <strong style="color:var(--primary-light);">🔄 Cross-cutting:</strong> Learning to learn &nbsp;|&nbsp;
+                        <strong style="color:var(--primary-light);">🌍 Approach:</strong> Intercultural
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SESSION TIMELINE -->
+    <section class="section section-alt" id="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">II</div>
+                <h2 class="section-title">Session Timeline</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-card"><span class="timeline-phase phase-start">🟣 Start</span><div class="timeline-title">1. Motivation</div><div class="timeline-desc">"What can you do?" — Quick ability check with miming game.</div><div class="timeline-time">⏱️ 10 min</div></div></div>
+                <div class="timeline-item"><div class="timeline-card"><span class="timeline-phase phase-start">🟣 Start</span><div class="timeline-title">2. Prior Knowledge</div><div class="timeline-desc">Discussion about the importance of abilities and talents.</div><div class="timeline-time">⏱️ 5 min</div></div></div>
+                <div class="timeline-item"><div class="timeline-card"><span class="timeline-phase phase-start">🟣 Start</span><div class="timeline-title">3. Purpose</div><div class="timeline-desc">Present the session goal and performance rubric.</div><div class="timeline-time">⏱️ 5 min</div></div></div>
+                <div class="timeline-item develop"><div class="timeline-card"><span class="timeline-phase phase-develop">🟡 Development</span><div class="timeline-title">4. Preparation</div><div class="timeline-desc">Groups rehearse, practice can/can't sentences.</div><div class="timeline-time">⏱️ 25 min</div></div></div>
+                <div class="timeline-item develop"><div class="timeline-card"><span class="timeline-phase phase-develop">🟡 Development</span><div class="timeline-title">5. Performance</div><div class="timeline-desc">Final tribute — each group performs!</div><div class="timeline-time">⏱️ 25 min</div></div></div>
+                <div class="timeline-item develop"><div class="timeline-card"><span class="timeline-phase phase-develop">🟡 Development</span><div class="timeline-title">6. Co-evaluation</div><div class="timeline-desc">Peer feedback on language, body language, and gestures.</div><div class="timeline-time">⏱️ 15 min</div></div></div>
+                <div class="timeline-item close"><div class="timeline-card"><span class="timeline-phase phase-close">🟢 Closing</span><div class="timeline-title">7. Metacognition</div><div class="timeline-desc">"How did we feel using can/can't today?"</div><div class="timeline-time">⏱️ 3 min</div></div></div>
+                <div class="timeline-item close"><div class="timeline-card"><span class="timeline-phase phase-close">🟢 Closing</span><div class="timeline-title">8. Feedback</div><div class="timeline-desc">Group reflection on achievements and challenges.</div><div class="timeline-time">⏱️ 2 min</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="section" id="video">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">III</div>
+                <h2 class="section-title">🎬 Watch & Learn: Can / Can't Song</h2>
+                <p class="section-subtitle">Watch the video, listen carefully to the pronunciation, and sing along!</p>
+            </div>
+            <div style="max-width:800px; margin:0 auto;">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/0Ui-QzihJGo?rel=0" title="Can Can't Song for Kids" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="ex-block c7" style="margin-top:1.5rem;">
+                    <div class="ex-title">📋 Video Activity for 25 Students</div>
+                    <div class="ex-desc" style="margin-bottom:0;">
+                        <strong>While watching:</strong><br>
+                        ✅ 1. Listen and repeat every sentence you hear with <strong>"can"</strong> and <strong>"can't"</strong>.<br>
+                        ✅ 2. Clap your hands every time you hear <strong>"CAN"</strong> 👏<br>
+                        ✅ 3. Stomp your feet every time you hear <strong>"CAN'T"</strong> 🦶<br>
+                        ✅ 4. After watching, tell your partner: "I can ___" and "I can't ___"<br><br>
+                        <strong>After watching — Class Discussion:</strong><br>
+                        🗣️ "What abilities did you hear in the song?"<br>
+                        🗣️ "Which ones can YOU do?"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRONUNCIATION SECTION -->
+    <section class="section section-alt" id="pronunciation">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">IV</div>
+                <h2 class="section-title">🗣️ Pronunciation Practice</h2>
+                <p class="section-subtitle">Click each word to hear the pronunciation. Then practice saying it out loud!</p>
+            </div>
+
+            <!-- STUDENT RANDOM PICKER -->
+            <div class="student-selector">
+                <div class="ex-label">🎲 Random Student Picker — Click to select who reads next!</div>
+                <button class="btn btn-primary" onclick="pickStudent()" style="margin-top:0.5rem;">🎲 Pick a Student!</button>
+                <div class="student-grid" id="student-grid"></div>
+                <div class="selected-student" id="selected-student"></div>
+            </div>
+
+            <div style="max-width:700px; margin:0 auto;">
+                <div class="ex-block c2">
+                    <div class="ex-label">Key Pronunciation Difference</div>
+                    <div class="ex-title">CAN /kæn/ vs. CAN'T /kænt/</div>
+                    <div class="ex-desc">Pay attention! The difference is the <strong>/t/</strong> sound at the end. In fast speech, "can" sounds like /kən/ (weak) and "can't" sounds like /kænt/ (strong).</div>
+                    
+                    <div class="img-row">
+                        <img src="img/sports_pronunciation.png" alt="English Pronunciation Practice" class="ex-img">
+                    </div>
+
+                    <div id="pron-cards">
+                        <!-- Generated by JS -->
+                    </div>
+
+                    <div class="ex-block c3" style="margin-top:1.5rem; padding:1.5rem;">
+                        <div class="ex-title" style="font-size:1.1rem;">🎤 Practice Drill — Repeat After the Teacher</div>
+                        <div class="ex-desc" style="margin-bottom:0;">
+                            The teacher says each sentence. All 25 students repeat <strong>together</strong>, then <strong>individually</strong> (random picker above!).<br><br>
+                            <div style="display:grid; gap:0.5rem;">
+                                <div class="pron-card" onclick="speakText('I can play soccer')"><div class="pron-play-btn">▶️</div><div><div class="pron-word">I <span style="color:var(--success-light)">CAN</span> play soccer. ⚽</div><div class="pron-phonetic">/aɪ kən pleɪ ˈsɒkər/</div></div></div>
+                                <div class="pron-card" onclick="speakText('I can\'t swim')"><div class="pron-play-btn">▶️</div><div><div class="pron-word">I <span style="color:var(--danger-light)">CAN'T</span> swim. 🏊</div><div class="pron-phonetic">/aɪ kænt swɪm/</div></div></div>
+                                <div class="pron-card" onclick="speakText('She can dance very well')"><div class="pron-play-btn">▶️</div><div><div class="pron-word">She <span style="color:var(--success-light)">CAN</span> dance very well. 💃</div><div class="pron-phonetic">/ʃiː kən dæns ˈveri wel/</div></div></div>
+                                <div class="pron-card" onclick="speakText('He can\'t ride a bike')"><div class="pron-play-btn">▶️</div><div><div class="pron-word">He <span style="color:var(--danger-light)">CAN'T</span> ride a bike. 🚴</div><div class="pron-phonetic">/hiː kænt raɪd ə baɪk/</div></div></div>
+                                <div class="pron-card" onclick="speakText('We can sing for the anniversary')"><div class="pron-play-btn">▶️</div><div><div class="pron-word">We <span style="color:var(--success-light)">CAN</span> sing for the anniversary! 🎵</div><div class="pron-phonetic">/wiː kən sɪŋ fɔːr ðə ˌænɪˈvɜːrsəri/</div></div></div>
+                                <div class="pron-card" onclick="speakText('They can\'t fly like birds')"><div class="pron-play-btn">▶️</div><div><div class="pron-word">They <span style="color:var(--danger-light)">CAN'T</span> fly like birds. 🐦</div><div class="pron-phonetic">/ðeɪ kænt flaɪ laɪk bɜːrdz/</div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXERCISES -->
+    <section class="section" id="exercises">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">V</div>
+                <h2 class="section-title">Interactive Exercises 🎮</h2>
+                <p class="section-subtitle">Practice <strong>CAN</strong> and <strong>CAN'T</strong> with sports & abilities — for all 25 students!</p>
+            </div>
+
+            <!-- EX 1: Sports Quiz -->
+            <div class="ex-block c1" id="ex1">
+                <div class="ex-label">Exercise 1</div>
+                <div class="ex-title">🏀 Sports Quiz: Can or Can't?</div>
+                <div class="ex-desc">Look at each description and choose the correct sentence.</div>
+                <div id="q1-box"></div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkQ('q1')">✅ Check</button>
+                    <button class="btn btn-outline" onclick="resetQ('q1')">🔄 Reset</button>
+                </div>
+                <div class="score-box" id="q1-score"></div>
+            </div>
+
+            <!-- EX 2: Animal Abilities -->
+            <div class="ex-block c2" id="ex2">
+                <div class="ex-label">Exercise 2</div>
+                <div class="ex-title">🐾 Animal Abilities: Yes or No?</div>
+                <div class="ex-desc">Answer each question about animals and people.</div>
+                <div id="q2-box"></div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkQ('q2')">✅ Check</button>
+                    <button class="btn btn-outline" onclick="resetQ('q2')">🔄 Reset</button>
+                </div>
+                <div class="score-box" id="q2-score"></div>
+            </div>
+
+            <!-- EX 3: Fill the Blank -->
+            <div class="ex-block c3" id="ex3">
+                <div class="ex-label">Exercise 3</div>
+                <div class="ex-title">✏️ Fill in the Blank: Can or Can't?</div>
+                <div class="ex-desc">Select <strong>CAN</strong> or <strong>CAN'T</strong> for each sentence.</div>
+                <div id="fill-box"></div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkFill()">✅ Check</button>
+                    <button class="btn btn-outline" onclick="resetFill()">🔄 Reset</button>
+                </div>
+                <div class="score-box" id="fill-score"></div>
+            </div>
+
+            <!-- EX 4: Sort Abilities -->
+            <div class="ex-block c4" id="ex4">
+                <div class="ex-label">Exercise 4</div>
+                <div class="ex-title">🗂️ Sort: CAN vs CAN'T</div>
+                <div class="ex-desc">Click a card, then click the correct column to sort it.</div>
+                
+                <div class="img-row">
+                    <img src="img/can_play_soccer.png" alt="I can play soccer" class="ex-img">
+                    <img src="img/cant_swim.png" alt="I can't swim" class="ex-img">
+                </div>
+                <div class="sort-pool" id="sort-pool"></div>
+                <div class="sort-cols">
+                    <div class="sort-col can-c" id="can-col" onclick="sortTo('can')"><div class="sort-col-title">✅ CAN</div><div id="can-items"></div></div>
+                    <div class="sort-col cant-c" id="cant-col" onclick="sortTo('cant')"><div class="sort-col-title">❌ CAN'T</div><div id="cant-items"></div></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkSort()">✅ Check</button>
+                    <button class="btn btn-outline" onclick="resetSort()">🔄 Reset</button>
+                </div>
+                <div class="score-box" id="sort-score"></div>
+            </div>
+
+            <!-- EX 5: Writing -->
+            <div class="ex-block c5" id="ex5">
+                <div class="ex-label">Exercise 5</div>
+                <div class="ex-title">📝 Write About Yourself!</div>
+                <div class="ex-desc">Each of the 25 students writes sentences about their own abilities.</div>
+                <div id="write-box">
+                    <div class="write-row"><label class="write-label" style="color:var(--success-light);">1. I can...</label><input type="text" class="write-input" id="w1" placeholder="e.g., play soccer very well"></div>
+                    <div class="write-row"><label class="write-label" style="color:var(--danger-light);">2. I can't...</label><input type="text" class="write-input" id="w2" placeholder="e.g., swim in deep water"></div>
+                    <div class="write-row"><label class="write-label" style="color:var(--success-light);">3. My friend can...</label><input type="text" class="write-input" id="w3" placeholder="e.g., dance salsa"></div>
+                    <div class="write-row"><label class="write-label" style="color:var(--danger-light);">4. My friend can't...</label><input type="text" class="write-input" id="w4" placeholder="e.g., ride a skateboard"></div>
+                    <div class="write-row"><label class="write-label" style="color:var(--accent-light);">5. In Cayma, we can...</label><input type="text" class="write-input" id="w5" placeholder="e.g., celebrate our anniversary with pride"></div>
+                    <div class="write-row"><label class="write-label" style="color:var(--cyan-light);">6. For the festival, I can show that I can...</label><input type="text" class="write-input" id="w6" placeholder="e.g., sing and perform on stage"></div>
+                </div>
+                <div class="btn-group"><button class="btn btn-success" onclick="showWriting()">📋 Show My Sentences</button></div>
+                <div class="score-box" id="write-score"></div>
+            </div>
+
+            <!-- EX 6: Matching -->
+            <div class="ex-block c6" id="ex6">
+                <div class="ex-label">Exercise 6</div>
+                <div class="ex-title">🔗 Match Question ↔ Answer</div>
+                <div class="ex-desc">Click a question on the left, then click its matching answer on the right.</div>
+                <div class="match-grid" id="match-grid">
+                    <div><div class="match-col-title">❓ Questions</div><div id="match-q"></div></div>
+                    <div><div class="match-col-title">💬 Answers</div><div id="match-a"></div></div>
+                </div>
+                <div class="btn-group"><button class="btn btn-outline" onclick="resetMatch()">🔄 Reset</button></div>
+                <div class="score-box" id="match-score"></div>
+            </div>
+
+            <!-- EX 7: True or False -->
+            <div class="ex-block c7" id="ex7">
+                <div class="ex-label">Exercise 7</div>
+                <div class="ex-title">✅❌ True or False?</div>
+                <div class="ex-desc">Read each statement. Is it TRUE or FALSE? Click to answer!</div>
+                <div id="tf-box"></div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="checkTF()">✅ Check</button>
+                    <button class="btn btn-outline" onclick="resetTF()">🔄 Reset</button>
+                </div>
+                <div class="score-box" id="tf-score"></div>
+            </div>
+
+            <!-- EX 8: Team Challenge -->
+            <div class="ex-block c8" id="ex8">
+                <div class="ex-label">Exercise 8</div>
+                <div class="ex-title">🏆 Team Challenge: Ability Race!</div>
+                <div class="ex-desc">Split the 25 students into 5 teams of 5. Each team writes as many correct sentences using CAN and CAN'T as possible in 3 minutes! Use the timer below.</div>
+
+                <div style="text-align:center; margin:2rem 0;">
+                    <div style="font-family:'Outfit',sans-serif; font-size:4rem; font-weight:800; color:var(--accent-light);" id="timer-display">3:00</div>
+                    <div class="btn-group" style="margin-top:1rem;">
+                        <button class="btn btn-primary" onclick="startTimer()" id="timer-start-btn">▶️ Start Timer</button>
+                        <button class="btn btn-outline" onclick="resetTimer()">🔄 Reset</button>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-top:1.5rem;">
+                    <div class="write-row" style="text-align:center;">
+                        <label class="write-label" style="color:var(--primary-light);">🔵 Team 1</label>
+                        <input type="number" class="write-input" id="team1" placeholder="Score" min="0" style="text-align:center;">
+                    </div>
+                    <div class="write-row" style="text-align:center;">
+                        <label class="write-label" style="color:var(--success-light);">🟢 Team 2</label>
+                        <input type="number" class="write-input" id="team2" placeholder="Score" min="0" style="text-align:center;">
+                    </div>
+                    <div class="write-row" style="text-align:center;">
+                        <label class="write-label" style="color:var(--accent-light);">🟡 Team 3</label>
+                        <input type="number" class="write-input" id="team3" placeholder="Score" min="0" style="text-align:center;">
+                    </div>
+                    <div class="write-row" style="text-align:center;">
+                        <label class="write-label" style="color:var(--danger-light);">🔴 Team 4</label>
+                        <input type="number" class="write-input" id="team4" placeholder="Score" min="0" style="text-align:center;">
+                    </div>
+                    <div class="write-row" style="text-align:center;">
+                        <label class="write-label" style="color:var(--pink-light);">🟣 Team 5</label>
+                        <input type="number" class="write-input" id="team5" placeholder="Score" min="0" style="text-align:center;">
+                    </div>
+                </div>
+                <div class="btn-group"><button class="btn btn-success" onclick="showWinner()">🏆 Show Winner!</button></div>
+                <div class="score-box" id="team-score"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RUBRIC -->
+    <section class="section section-alt" id="rubric-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">VI</div>
+                <h2 class="section-title">Assessment Rubric</h2>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="rubric">
+                    <thead><tr>
+                        <th style="text-align:left; min-width:170px;">Criteria</th>
+                        <th>AD<br><small>Outstanding</small></th>
+                        <th>A<br><small>Achieved</small></th>
+                        <th>B<br><small>In Progress</small></th>
+                        <th>C<br><small>Beginning</small></th>
+                    </tr></thead>
+                    <tbody>
+                        <tr><td>🗣️ Grammar (Can/Can't)</td><td class="g-ad">Total confidence</td><td class="g-a">Simple correct usage</td><td class="g-b">Confusion</td><td class="g-c">Does not achieve</td></tr>
+                        <tr><td>🎵 Choral Ensemble</td><td class="g-ad">Total synchrony</td><td class="g-a">Clear intonation</td><td class="g-b">Disjointed</td><td class="g-c">Does not integrate</td></tr>
+                        <tr><td>❤️ Emotional Impact</td><td class="g-ad">Transmits pride</td><td class="g-a">Communicates purpose</td><td class="g-b">Lacks commitment</td><td class="g-c">No emotion</td></tr>
+                        <tr><td>🔊 Pronunciation</td><td class="g-ad">Clear can vs can't</td><td class="g-a">Mostly clear</td><td class="g-b">Difficult to distinguish</td><td class="g-c">No differentiation</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORDWALL -->
+    <section class="section" id="wordwall">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">VII</div>
+                <h2 class="section-title">Wordwall Activities 🌐</h2>
+                <p class="section-subtitle">Play these interactive online games for extra practice!</p>
+            </div>
+            <div class="info-grid" style="max-width:800px; margin:0 auto;">
+                <div class="ww-card">
+                    <div style="font-size:2.5rem; margin-bottom:0.8rem;">🏀</div>
+                    <h3 style="font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:600; margin-bottom:0.4rem;">Sports — Can / Can't</h3>
+                    <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:1.2rem;">Quiz about sports abilities!</p>
+                    <a href="https://wordwall.net/es/resource/3552504/sports-can-cant" target="_blank" class="ww-link">🎮 Play Now</a>
+                </div>
+                <div class="ww-card">
+                    <div style="font-size:2.5rem; margin-bottom:0.8rem;">🐾</div>
+                    <h3 style="font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:600; margin-bottom:0.4rem;">CAN — CAN'T Animals</h3>
+                    <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:1.2rem;">Quiz about animal abilities!</p>
+                    <a href="https://wordwall.net/es/resource/5715854/can-cant" target="_blank" class="ww-link">🎮 Play Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="f-school">I.E. "El Peruano del Milenio Almirante Miguel Grau"</div>
+        <p>English Session 03 · Week 5 · The Great Anniversary Festival · June 26, 2026</p>
+        <p style="margin-top:0.3rem;">Prof. María de los Ángeles Vilca Zeballos · 2nd Grade "A" · 25 Students</p>
+    </footer>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar" id="prog-bar">
+        <div class="progress-inner">
+            <span class="progress-lbl">Progress</span>
+            <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+            <span class="progress-pct" id="prog-pct">0%</span>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+    // === NAV SCROLL ===
+    const nb = document.getElementById('navbar');
+    window.addEventListener('scroll', () => nb.classList.toggle('visible', window.scrollY > 250));
+
+    // === SCORES ===
+    const SC = {q1:0,q2:0,fill:0,sort:0,match:0,tf:0};
+    const TOT = {q1:6,q2:8,fill:8,sort:8,match:6,tf:8};
+
+    function updProg() {
+        let c=0,t=0;
+        for(const k in SC){c+=SC[k]; t+=TOT[k];}
+        const p = t>0 ? Math.round(c/t*100) : 0;
+        document.getElementById('prog-fill').style.width = p+'%';
+        document.getElementById('prog-pct').textContent = p+'%';
+    }
+
+    function showSc(id,c,t) {
+        const el=document.getElementById(id);
+        const p=Math.round(c/t*100);
+        let cls='try',msg='Keep practicing! 💪';
+        if(p>=80){cls='great';msg='Excellent! 🌟';}
+        else if(p>=50){cls='good';msg='Good job! 👍';}
+        el.innerHTML=`<div class="score-num ${cls}">${c}/${t}</div><div class="score-lbl">${p}% correct</div><div class="score-msg">${msg}</div>`;
+        el.classList.add('show');
+    }
+
+    function selOpt(el) {
+        const qid=el.dataset.q;
+        document.querySelectorAll(`[data-q="${qid}"]`).forEach(b=>b.classList.remove('sel'));
+        el.classList.add('sel');
+    }
+
+    // === QUIZ DATA ===
+    const Q1 = [
+        {q:"🚴 A boy tries to ride a bike but falls.",opts:["He can ride a bike","He can't ride a bike"],a:1},
+        {q:"🏀 A girl scores a perfect basket!",opts:["She can play basketball","She can't play basketball"],a:0},
+        {q:"⚽ A boy kicks the ball into the goal!",opts:["He can play soccer","He can't play soccer"],a:0},
+        {q:"🏊 A child is afraid to enter the pool.",opts:["He can swim","He can't swim"],a:1},
+        {q:"⛸️ A girl skates elegantly on wheels.",opts:["She can skate","She can't skate"],a:0},
+        {q:"💃 A boy dances beautifully on stage.",opts:["He can dance","He can't dance"],a:0}
+    ];
+
+    const Q2 = [
+        {q:"🐕 Can the dog run?",opts:["Yes, it can","No, it can't"],a:0},
+        {q:"🦆 Can the duck swim?",opts:["Yes, it can","No, it can't"],a:0},
+        {q:"🐴 Can the horse climb trees?",opts:["Yes, it can","No, it can't"],a:1},
+        {q:"🐱 Can the cat climb?",opts:["Yes, it can","No, it can't"],a:0},
+        {q:"🐟 Can the fish fly?",opts:["Yes, it can","No, it can't"],a:1},
+        {q:"🐦 Can the bird fly?",opts:["Yes, it can","No, it can't"],a:0},
+        {q:"🐘 Can the elephant dance?",opts:["Yes, it can","No, it can't"],a:1},
+        {q:"🎹 Can he play the piano?",opts:["Yes, he can","No, he can't"],a:0}
+    ];
+
+    function buildQ(name,data,boxId) {
+        const box=document.getElementById(boxId);
+        box.innerHTML=data.map((it,i)=>`
+            <div class="quiz-q" id="${name}-${i}">
+                <div class="quiz-q-text"><span class="q-num">${i+1}</span>${it.q}</div>
+                <div class="quiz-opts">${it.opts.map((o,j)=>`<button class="quiz-opt" data-q="${name}-${i}" data-i="${j}" onclick="selOpt(this)">${o}</button>`).join('')}</div>
+            </div>
+        `).join('');
+    }
+
+    function checkQ(name) {
+        const data = name==='q1'?Q1:Q2;
+        let c=0;
+        data.forEach((it,i)=>{
+            const qe=document.getElementById(`${name}-${i}`);
+            const opts=qe.querySelectorAll('.quiz-opt');
+            const sel=qe.querySelector('.quiz-opt.sel');
+            opts.forEach((o,j)=>{o.style.pointerEvents='none'; if(j===it.a)o.classList.add('right'); else if(o.classList.contains('sel'))o.classList.add('fail');});
+            if(sel && +sel.dataset.i===it.a){c++; qe.classList.add('ok');} else qe.classList.add('wrong');
+        });
+        SC[name]=c; showSc(name+'-score',c,data.length); updProg();
+    }
+
+    function resetQ(name) {
+        document.getElementById(name+'-score').classList.remove('show');
+        buildQ(name, name==='q1'?Q1:Q2, name+'-box');
+        SC[name]=0; updProg();
+    }
+
+    // === FILL ===
+    const FILL = [
+        {b:"🏊 I",a:"swim very well.",ans:"can"},
+        {b:"🚴 She",a:"ride a bike. She always falls.",ans:"can't"},
+        {b:"⚽ They",a:"play soccer. They are great!",ans:"can"},
+        {b:"🎹 He",a:"play the piano. He never learned.",ans:"can't"},
+        {b:"💃 We",a:"dance salsa for the anniversary!",ans:"can"},
+        {b:"🧗 The cat",a:"climb trees very fast.",ans:"can"},
+        {b:"🦅 Penguins",a:"fly. But they can swim!",ans:"can't"},
+        {b:"🎤 I",a:"sing in English for the festival!",ans:"can"}
+    ];
+
+    function buildFill() {
+        document.getElementById('fill-box').innerHTML = FILL.map((it,i)=>`
+            <div class="fill-row" id="fr-${i}"><span>${it.b}</span>
+            <select class="fill-sel" id="fs-${i}"><option value="">Choose...</option><option value="can">CAN</option><option value="can't">CAN'T</option></select>
+            <span>${it.a}</span></div>
+        `).join('');
+    }
+
+    function checkFill() {
+        let c=0;
+        FILL.forEach((it,i)=>{
+            const s=document.getElementById(`fs-${i}`); const r=document.getElementById(`fr-${i}`);
+            s.disabled=true;
+            if(s.value===it.ans){c++; s.classList.add('f-ok'); r.classList.add('fill-ok');}
+            else {s.classList.add('f-wrong'); r.classList.add('fill-wrong');}
+        });
+        SC.fill=c; showSc('fill-score',c,FILL.length); updProg();
+    }
+
+    function resetFill() {
+        document.getElementById('fill-score').classList.remove('show');
+        buildFill(); SC.fill=0; updProg();
+    }
+
+    // === SORT ===
+    const SORT = [
+        {t:"🏀 Play basketball",c:"can"},{t:"🦅 Fly like a bird",c:"cant"},
+        {t:"💃 Dance at the festival",c:"can"},{t:"🏊 Breathe underwater",c:"cant"},
+        {t:"🎤 Sing a song",c:"can"},{t:"🏃 Run very fast",c:"can"},
+        {t:"🔥 Touch fire safely",c:"cant"},{t:"⛸️ Skate on ice",c:"can"}
+    ];
+
+    let sortSel=null, sorted={};
+
+    function buildSort() {
+        sortSel=null; sorted={};
+        const pool=document.getElementById('sort-pool');
+        const sh=[...SORT].sort(()=>Math.random()-0.5);
+        pool.innerHTML=sh.map(it=>{
+            const idx=SORT.indexOf(it);
+            return `<div class="sort-chip" data-idx="${idx}" onclick="selSort(this)">${it.t}</div>`;
+        }).join('');
+        document.getElementById('can-items').innerHTML='';
+        document.getElementById('cant-items').innerHTML='';
+    }
+
+    function selSort(el){
+        if(sortSel)sortSel.classList.remove('s-active');
+        sortSel=el; el.classList.add('s-active');
+    }
+
+    function sortTo(col){
+        if(!sortSel)return;
+        const idx=sortSel.dataset.idx, txt=sortSel.textContent;
+        sorted[idx]=col;
+        const tgt=col==='can'?'can-items':'cant-items';
+        const n=document.createElement('div'); n.className='sort-chip'; n.dataset.idx=idx; n.textContent=txt;
+        n.onclick=function(){delete sorted[idx];this.remove();const p=document.createElement('div');p.className='sort-chip';p.dataset.idx=idx;p.textContent=txt;p.onclick=function(){selSort(this);};document.getElementById('sort-pool').appendChild(p);};
+        document.getElementById(tgt).appendChild(n);
+        sortSel.remove(); sortSel=null;
+    }
+
+    function checkSort(){
+        let c=0;
+        document.querySelectorAll('#can-items .sort-chip, #cant-items .sort-chip').forEach(el=>{
+            const idx=el.dataset.idx, exp=SORT[idx].c, act=sorted[idx];
+            if((act==='can'&&exp==='can')||(act==='cant'&&exp==='cant')){c++;el.classList.add('s-ok');}
+            else el.classList.add('s-wrong');
+            el.style.pointerEvents='none';
+        });
+        SC.sort=c; showSc('sort-score',c,SORT.length); updProg();
+    }
+
+    function resetSort(){document.getElementById('sort-score').classList.remove('show');buildSort();SC.sort=0;updProg();}
+
+    // === MATCHING ===
+    const MATCH = [
+        {q:"Can you play soccer?",a:"Yes, I can!"},
+        {q:"Can she ride a bike?",a:"No, she can't."},
+        {q:"Can they dance?",a:"Yes, they can!"},
+        {q:"Can he swim?",a:"No, he can't."},
+        {q:"Can the bird fly?",a:"Yes, it can!"},
+        {q:"Can fish climb trees?",a:"No, they can't."}
+    ];
+
+    let mSel=null, mCount=0;
+
+    function buildMatch(){
+        mSel=null; mCount=0;
+        const qc=document.getElementById('match-q'),ac=document.getElementById('match-a');
+        const sh=[...MATCH].sort(()=>Math.random()-0.5);
+        qc.innerHTML=MATCH.map((it,i)=>`<div class="match-item" data-t="q" data-i="${i}" onclick="selMatch(this)">${it.q}</div>`).join('');
+        ac.innerHTML=sh.map(it=>{const idx=MATCH.indexOf(it);return `<div class="match-item" data-t="a" data-i="${idx}" onclick="selMatch(this)">${it.a}</div>`;}).join('');
+    }
+
+    function selMatch(el){
+        if(el.classList.contains('m-done'))return;
+        if(!mSel){mSel=el;el.classList.add('m-sel');}
+        else{
+            if(mSel.dataset.t===el.dataset.t){mSel.classList.remove('m-sel');mSel=el;el.classList.add('m-sel');return;}
+            const qi=mSel.dataset.t==='q'?mSel.dataset.i:el.dataset.i;
+            const ai=mSel.dataset.t==='a'?mSel.dataset.i:el.dataset.i;
+            if(qi===ai){mSel.classList.remove('m-sel');mSel.classList.add('m-done');el.classList.add('m-done');mCount++;
+                if(mCount===MATCH.length){SC.match=MATCH.length;showSc('match-score',MATCH.length,MATCH.length);updProg();}
+            }else{mSel.classList.remove('m-sel');el.style.border='2px solid var(--danger)';mSel.style.border='2px solid var(--danger)';const p=mSel;setTimeout(()=>{el.style.border='';p.style.border='';},500);}
+            mSel=null;
+        }
+    }
+
+    function resetMatch(){document.getElementById('match-score').classList.remove('show');buildMatch();SC.match=0;updProg();}
+
+    // === TRUE/FALSE ===
+    const TF = [
+        {s:"A dog can run fast.",a:true},
+        {s:"A fish can climb a tree.",a:false},
+        {s:"Students can sing in English.",a:true},
+        {s:"A cat can fly.",a:false},
+        {s:"We can celebrate the anniversary of Cayma.",a:true},
+        {s:"A bird can swim underwater.",a:false},
+        {s:"She can dance salsa.",a:true},
+        {s:"He can breathe underwater without equipment.",a:false}
+    ];
+
+    function buildTF(){
+        document.getElementById('tf-box').innerHTML=TF.map((it,i)=>`
+            <div class="quiz-q" id="tf-${i}">
+                <div class="quiz-q-text"><span class="q-num">${i+1}</span>${it.s}</div>
+                <div class="quiz-opts">
+                    <button class="quiz-opt" data-q="tf-${i}" data-i="true" onclick="selOpt(this)">✅ TRUE</button>
+                    <button class="quiz-opt" data-q="tf-${i}" data-i="false" onclick="selOpt(this)">❌ FALSE</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function checkTF(){
+        let c=0;
+        TF.forEach((it,i)=>{
+            const qe=document.getElementById(`tf-${i}`);
+            const opts=qe.querySelectorAll('.quiz-opt');
+            const sel=qe.querySelector('.quiz-opt.sel');
+            opts.forEach(o=>{o.style.pointerEvents='none';if(o.dataset.i===String(it.a))o.classList.add('right');else if(o.classList.contains('sel'))o.classList.add('fail');});
+            if(sel&&sel.dataset.i===String(it.a)){c++;qe.classList.add('ok');}else qe.classList.add('wrong');
+        });
+        SC.tf=c; showSc('tf-score',c,TF.length); updProg();
+    }
+
+    function resetTF(){document.getElementById('tf-score').classList.remove('show');buildTF();SC.tf=0;updProg();}
+
+    // === WRITING ===
+    function showWriting(){
+        const ids=['w1','w2','w3','w4','w5','w6'];
+        const labels=['I can','I can\'t','My friend can','My friend can\'t','In Cayma, we can','For the festival, I can show that I can'];
+        let html='',filled=0;
+        ids.forEach((id,i)=>{const v=document.getElementById(id).value.trim();if(v){filled++;html+=`<p style="margin-bottom:0.4rem;"><strong style="color:var(--primary-light);">${labels[i]}</strong> ${v}.</p>`;}});
+        const el=document.getElementById('write-score');
+        el.innerHTML=filled>0?`<div class="score-num great">📝</div><div class="score-lbl">${filled}/6 sentences</div><div style="margin-top:0.8rem;padding:1rem;background:rgba(11,17,32,0.5);border-radius:10px;text-align:left;">${html}</div><div class="score-msg" style="margin-top:0.8rem;">Great expression! 🌟</div>`:`<div class="score-num try">✏️</div><div class="score-lbl">No sentences yet</div><div class="score-msg">Write about your abilities!</div>`;
+        el.classList.add('show');
+    }
+
+    // === STUDENT PICKER ===
+    function buildStudents(){
+        const g=document.getElementById('student-grid');
+        g.innerHTML='';
+        for(let i=1;i<=25;i++){
+            const b=document.createElement('button');
+            b.className='student-btn';b.textContent=i;b.dataset.num=i;
+            b.onclick=function(){this.classList.toggle('done');};
+            g.appendChild(b);
+        }
+    }
+
+    function pickStudent(){
+        const btns=[...document.querySelectorAll('.student-btn:not(.done)')];
+        if(btns.length===0){document.getElementById('selected-student').textContent='All students have participated! 🎉';return;}
+        document.querySelectorAll('.student-btn').forEach(b=>b.classList.remove('active'));
+
+        // Animation: rapid cycling
+        let count=0;const max=15;
+        const interval=setInterval(()=>{
+            document.querySelectorAll('.student-btn').forEach(b=>b.classList.remove('active'));
+            const rand=btns[Math.floor(Math.random()*btns.length)];
+            rand.classList.add('active');
+            count++;
+            if(count>=max){
+                clearInterval(interval);
+                const final=btns[Math.floor(Math.random()*btns.length)];
+                document.querySelectorAll('.student-btn').forEach(b=>b.classList.remove('active'));
+                final.classList.add('active');
+                final.classList.add('done');
+                document.getElementById('selected-student').textContent=`🎤 Student #${final.dataset.num} — Your turn!`;
+            }
+        },100);
+    }
+
+    // === PRONUNCIATION (Text-to-Speech) ===
+    function speakText(text){
+        if('speechSynthesis' in window){
+            window.speechSynthesis.cancel();
+            const u=new SpeechSynthesisUtterance(text);
+            u.lang='en-US'; u.rate=0.85; u.pitch=1;
+            // Try to find an English voice
+            const voices=window.speechSynthesis.getVoices();
+            const en=voices.find(v=>v.lang.startsWith('en'));
+            if(en)u.voice=en;
+            window.speechSynthesis.speak(u);
+        }
+    }
+    // Preload voices
+    if('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged=()=>{};
+
+    // === TIMER ===
+    let timerInterval=null, timerSeconds=180;
+
+    function updateTimerDisplay(){
+        const m=Math.floor(timerSeconds/60);const s=timerSeconds%60;
+        document.getElementById('timer-display').textContent=`${m}:${s<10?'0':''}${s}`;
+    }
+
+    function startTimer(){
+        if(timerInterval)return;
+        document.getElementById('timer-start-btn').textContent='⏸️ Running...';
+        document.getElementById('timer-start-btn').style.pointerEvents='none';
+        timerInterval=setInterval(()=>{
+            timerSeconds--;
+            updateTimerDisplay();
+            if(timerSeconds<=0){
+                clearInterval(timerInterval);timerInterval=null;
+                document.getElementById('timer-display').textContent="⏰ TIME'S UP!";
+                document.getElementById('timer-display').style.color='var(--danger-light)';
+                document.getElementById('timer-start-btn').textContent='▶️ Start Timer';
+                document.getElementById('timer-start-btn').style.pointerEvents='auto';
+            }
+        },1000);
+    }
+
+    function resetTimer(){
+        clearInterval(timerInterval);timerInterval=null;timerSeconds=180;
+        updateTimerDisplay();
+        document.getElementById('timer-display').style.color='var(--accent-light)';
+        document.getElementById('timer-start-btn').textContent='▶️ Start Timer';
+        document.getElementById('timer-start-btn').style.pointerEvents='auto';
+    }
+
+    function showWinner(){
+        const scores=[
+            {name:'🔵 Team 1',s:+(document.getElementById('team1').value||0)},
+            {name:'🟢 Team 2',s:+(document.getElementById('team2').value||0)},
+            {name:'🟡 Team 3',s:+(document.getElementById('team3').value||0)},
+            {name:'🔴 Team 4',s:+(document.getElementById('team4').value||0)},
+            {name:'🟣 Team 5',s:+(document.getElementById('team5').value||0)}
+        ];
+        scores.sort((a,b)=>b.s-a.s);
+        const el=document.getElementById('team-score');
+        el.innerHTML=`<div class="score-num great">🏆</div><div class="score-msg">${scores[0].name} wins with ${scores[0].s} sentences!</div><div style="margin-top:1rem;font-size:0.9rem;color:var(--text-secondary);">${scores.map((t,i)=>`<div>${i+1}. ${t.name}: ${t.s} sentences</div>`).join('')}</div>`;
+        el.classList.add('show');
+    }
+
+    // === INIT ===
+    buildQ('q1',Q1,'q1-box');
+    buildQ('q2',Q2,'q2-box');
+    buildFill();
+    buildSort();
+    buildMatch();
+    buildTF();
+    buildStudents();
+
+    // === SCROLL ANIMATIONS ===
+    const obs=new IntersectionObserver(entries=>{
+        entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
+    },{threshold:0.08});
+    document.querySelectorAll('.ex-block,.info-card,.timeline-item,.ww-card,.student-selector').forEach(el=>{
+        el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='all 0.5s ease-out';obs.observe(el);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+    </script>
+</body>
+</html>
